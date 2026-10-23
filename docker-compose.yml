@@ -1,0 +1,17 @@
+services:
+  orchestrator:
+    image: fleet/orchestrator:latest
+    volumes: ['./queue:/srv/fleet/queue']
+    deploy: {resources: {limits: {cpus: '0.5', memory: 512M}}}
+    restart: unless-stopped
+  worker-01:
+    image: fleet/worker:latest
+    environment: {FLEET_ROLE: content drafting, FLEET_TIER: mid}
+    network_mode: service:egress      # egress sidecar = one exit IP, Ch. 9
+    deploy: {resources: {limits: {cpus: '1.0', memory: 1G}}}
+    restart: unless-stopped
+  qc-agent:
+    image: fleet/worker:latest
+    environment: {FLEET_ROLE: review, FLEET_TIER: strong}
+    deploy: {resources: {limits: {cpus: '0.5', memory: 512M}}}
+    restart: unless-stopped
