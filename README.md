@@ -2,7 +2,7 @@
 
 Run a 3-agent production line — **orchestrator + workers + adversarial QC** — on one cheap VPS. No framework, no database, no Redis. Docker + Python stdlib only.
 
-This is the free core of a stack that has run a real paid workload daily for 4 months (automated testing deliverables for embedded-systems clients). Boring on purpose.
+This is the free core of a stack that has run real production workloads daily for 4 months. Boring on purpose.
 
 ```
 ┌──────────────┐     ┌───────────┐     ┌────────────┐
@@ -47,6 +47,24 @@ The ledger is just JSON on disk. Claims expire after 45 minutes, so a crashed wo
 The complete kit ships with a 120-page book (*Self-Hosting AI Agents with Docker* — cost math, Docker isolation patterns, HTTPS with Caddy, state management, security red lines) plus the production stack: role prompts for all three agents, a `bootstrap.sh` that goes zero-to-fleet in one command, and a commercial license.
 
 → [The Self-Hosted Agent Factory — Production Kit ($29 launch)](https://qiliang.gumroad.com/l/wwwta)
+
+## Lite vs Production Kit
+
+| | agent-factory-lite (this repo) | Production Kit |
+|---|---|---|
+| Task ledger (`taskq.py`) | full | full |
+| Model router (`route.py`) | full | full |
+| Watchdog (`fleet_watchdog.py`) | full | full |
+| QC rubric (`qc_rubric.yaml`) | full | full |
+| docker-compose (3 agents) | yes | hardened (healthchecks, tuned limits) |
+| Role prompts (orchestrator / worker / QC) | - | yes |
+| `bootstrap.sh` zero-to-fleet script | - | yes |
+| 120-page book: Self-Hosting AI Agents with Docker | - | yes (PDF + EPUB) |
+| Cost math, Caddy/HTTPS, state mgmt, security red lines | - | yes |
+| Commercial license (use in client work) | MIT only | yes |
+| Price | free | $29 launch (first 100, then $59) |
+
+Get the Production Kit on Gumroad: https://qiliang.gumroad.com/l/wwwta
 
 ## License
 
