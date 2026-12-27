@@ -48,6 +48,13 @@ The complete kit ships with a 120-page book (*Self-Hosting AI Agents with Docker
 
 → [The Self-Hosted Agent Factory — Production Kit ($29 launch)](https://qiliang.gumroad.com/l/wwwta)
 
+## Book: Self-Hosting AI Agents with Docker
+
+The full 277-page hands-on book — real cost math, Docker isolation patterns, HTTPS with Caddy, multi-agent architecture, cron-driven autonomy, state management, security red lines, and a weekend deploy runbook — is live on Amazon Kindle:
+
+- [Self-Hosting AI Agents with Docker ($9.99, Kindle)](https://www.amazon.com/dp/B0HX9638R6)
+- [Free sample chapter](https://qiliang.gumroad.com/l/eazzsp)
+
 ## Lite vs Production Kit
 
 | | agent-factory-lite (this repo) | Production Kit |
